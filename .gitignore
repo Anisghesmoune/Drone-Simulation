@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vite/
+*.db
+*.sqlite
+coverage/
+apps/server/data/
+apps/client/dist/

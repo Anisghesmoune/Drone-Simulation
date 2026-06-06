@@ -1,0 +1,21 @@
+{
+  "name": "daas-swarm-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "npm run build -w @daas/shared",
+    "dev": "concurrently -n shared,server,client -c blue,green,magenta \"npm run build:watch -w @daas/shared\" \"npm run dev -w @daas/server\" \"npm run dev -w @daas/client\"",
+    "build": "npm run build -w @daas/shared && npm run build -w @daas/server && npm run build -w @daas/client",
+    "typecheck": "npm run build -w @daas/shared && npm run typecheck -w @daas/shared && npm run typecheck -w @daas/server && npm run typecheck -w @daas/client",
+    "test": "npm run test -w @daas/shared && npm run test -w @daas/server && npm run test -w @daas/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

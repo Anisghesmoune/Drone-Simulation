@@ -1,0 +1,280 @@
+
+> daas-swarm-simulator@0.1.0 predev
+> npm run build -w @daas/shared
+
+
+> @daas/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> daas-swarm-simulator@0.1.0 dev
+> concurrently -n shared,server,client -c blue,green,magenta "npm run build:watch -w @daas/shared" "npm run dev -w @daas/server" "npm run dev -w @daas/client"
+
+[shared] 
+[shared] > @daas/shared@0.1.0 build:watch
+[shared] > tsc -p tsconfig.json --watch --preserveWatchOutput
+[shared] 
+[client] 
+[client] > @daas/client@0.1.0 dev
+[client] > vite --host 0.0.0.0 --port 5173
+[client] 
+[server] 
+[server] > @daas/server@0.1.0 dev
+[server] > tsx watch src/index.ts
+[server] 
+[shared] 
+[shared] 01:56:11 - Starting compilation in watch mode...
+[shared] 
+[client] 
+[client]   [32m[1mVITE[22m v6.4.2[39m  [2mready in [0m[1m1509[22m[2m[0m ms[22m
+[client] 
+[client]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[client]   [32m➜[39m  [1mNetwork[22m: [36mhttp://100.114.163.43:[1m5173[22m/[39m
+[client]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.7.7:[1m5173[22m/[39m
+[client]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.182.2:[1m5173[22m/[39m
+[client]   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.35.1:[1m5173[22m/[39m
+[client]   [32m➜[39m  [1mNetwork[22m: [36mhttp://10.235.155.204:[1m5173[22m/[39m
+[server] node:events:502
+[server]       throw er; // Unhandled 'error' event
+[server]       ^
+[server] 
+[server] Error: listen EADDRINUSE: address already in use :::1883
+[server]     at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+[server]     at listenInCluster (node:net:1965:12)
+[server]     at Server.listen (node:net:2067:7)
+[server]     at attachBroker (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\mqtt\broker.ts:30:13)
+[server]     at <anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\index.ts:23:1)
+[server] Emitted 'error' event on Server instance at:
+[server]     at emitErrorNT (node:net:1944:8)
+[server]     at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+[server]   code: 'EADDRINUSE',
+[server]   errno: -4091,
+[server]   syscall: 'listen',
+[server]   address: '::',
+[server]   port: 1883
+[server] }
+[server] 
+[server] Node.js v20.19.0
+[shared] 
+[shared] 01:56:15 - Found 0 errors. Watching for file changes.
+[client] [2m01:57:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/MetricsPanel.tsx, /src/styles/index.css[22m
+[client] [2m02:09:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:09:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:11:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m02:15:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:15:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/EventLog.tsx, /src/styles/index.css[22m
+[client] [2m02:16:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:17:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:20:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:20:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m02:20:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m02:20:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m02:20:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/EventLog.tsx, /src/styles/index.css[22m
+[client] [2m02:21:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/ui/FleetDashboard.tsx, /src/ui/FleetMap.tsx, /src/ui/FleetMissionList.tsx[22m
+[client] [2m02:21:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMap.tsx, /src/styles/index.css[22m
+[client] [2m02:21:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:22:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMap.tsx, /src/styles/index.css[22m
+[client] [2m02:24:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/ui/FleetDashboard.tsx, /src/ui/FleetMap.tsx, /src/ui/FleetMissionList.tsx[22m
+[client] [2m02:24:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:24:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMap.tsx, /src/styles/index.css[22m
+[client] [2m02:42:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:42:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css[22m
+[client] [2m02:42:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMissionList.tsx, /src/styles/index.css[22m
+[client] [2m02:42:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMap.tsx, /src/styles/index.css[22m
+[client] [2m02:42:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:42:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMissionList.tsx, /src/styles/index.css[22m
+[client] [2m02:44:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/fleetScenario.test.ts[22m
+[client] [2m02:47:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[shared] 
+[shared] 02:47:52 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:47:52 - Found 0 errors. Watching for file changes.
+[shared] 
+[shared] 02:47:53 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:47:54 - Found 0 errors. Watching for file changes.
+[shared] 
+[shared] 02:47:54 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:47:55 - Found 0 errors. Watching for file changes.
+[shared] 
+[shared] 02:47:56 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:47:56 - Found 0 errors. Watching for file changes.
+[server] 02:48:53 [tsx] change in ./src\index.ts Rerunning...
+[server] c
+[shared] 
+[shared] 02:48:55 - File change detected. Starting incremental compilation...
+[shared] 
+[server] [mqtt] tcp port 1883 already in use, continuing with websocket broker only
+[server] node:events:502
+[server]       throw er; // Unhandled 'error' event
+[server]       ^
+[server] 
+[server] Error: listen EADDRINUSE: address already in use :::4000
+[server]     at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+[server]     at listenInCluster (node:net:1965:12)
+[server]     at Server.listen (node:net:2067:7)
+[server]     at <anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\index.ts:25:12)
+[server] Emitted 'error' event on Server instance at:
+[server]     at Server.<anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\node_modules\websocket-stream\node_modules\ws\lib\WebSocketServer.js:84:46)
+[server]     at Server.emit (node:events:524:28)
+[server]     at emitErrorNT (node:net:1944:8)
+[server]     at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+[server]   code: 'EADDRINUSE',
+[server]   errno: -4091,
+[server]   syscall: 'listen',
+[server]   address: '::',
+[server]   port: 4000
+[server] }
+[server] 
+[server] Node.js v20.19.0
+[shared] 
+[shared] 02:48:55 - Found 0 errors. Watching for file changes.
+[client] [2m02:50:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/fleetScenario.test.ts[22m
+[server] 02:50:56 [tsx] change in ./src\index.ts Rerunning...
+[server] c
+[shared] 
+[shared] 02:50:57 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:50:57 - Found 0 errors. Watching for file changes.
+[client] [2m02:50:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMissionList.tsx, /src/styles/index.css[22m
+[shared] 
+[shared] 02:50:57 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:50:57 - Found 0 errors. Watching for file changes.
+[client] [2m02:50:57[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMap.tsx, /src/styles/index.css[22m
+[client] [2m02:50:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:50:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css[22m
+[server] [mqtt] tcp port 1883 already in use, continuing with websocket broker only
+[server] node:events:502
+[server]       throw er; // Unhandled 'error' event
+[server]       ^
+[server] 
+[server] Error: listen EADDRINUSE: address already in use :::4000
+[server]     at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+[server]     at listenInCluster (node:net:1965:12)
+[server]     at Server.listen (node:net:2067:7)
+[server]     at <anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\index.ts:25:12)
+[server] Emitted 'error' event on Server instance at:
+[server]     at Server.<anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\node_modules\websocket-stream\node_modules\ws\lib\WebSocketServer.js:84:46)
+[server]     at Server.emit (node:events:524:28)
+[server]     at emitErrorNT (node:net:1944:8)
+[server]     at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+[server]   code: 'EADDRINUSE',
+[server]   errno: -4091,
+[server]   syscall: 'listen',
+[server]   address: '::',
+[server]   port: 4000
+[server] }
+[server] 
+[server] Node.js v20.19.0
+[client] [2m02:56:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMissionList.tsx, /src/styles/index.css[22m
+[client] [2m02:56:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[shared] 
+[shared] 02:56:56 - File change detected. Starting incremental compilation...
+[shared] 
+[shared] 
+[shared] 02:56:58 - Found 0 errors. Watching for file changes.
+[client] [2m02:58:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m02:58:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetMissionList.tsx, /src/styles/index.css[22m
+[client] [2m03:01:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m03:02:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/FleetDashboard.tsx, /src/styles/index.css[22m
+[client] [2m03:06:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:06:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:06:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/simulation.test.ts[22m
+[client] [2m03:06:05[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:06:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/simulation.test.ts[22m
+[client] [2m03:07:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:07:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:07:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/ControlPanel.tsx, /src/styles/index.css[22m
+[client] [2m03:09:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:09:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/simulation.test.ts[22m
+[server] 03:09:08 [tsx] change in ./..\..\packages\shared\src\index.ts Rerunning...
+[server] c
+[client] [2m03:09:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:09:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:09:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/simulation.test.ts[22m
+[shared] 
+[shared] 03:09:08 - File change detected. Starting incremental compilation...
+[shared] 
+[client] [2m03:09:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:09:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[shared] 
+[shared] 03:09:10 - Found 0 errors. Watching for file changes.
+[client] [2m03:09:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:09:11[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[server] [mqtt] tcp port 1883 already in use, continuing with websocket broker only
+[server] node:events:502
+[server]       throw er; // Unhandled 'error' event
+[server]       ^
+[server] 
+[server] Error: listen EADDRINUSE: address already in use :::4000
+[server]     at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+[server]     at listenInCluster (node:net:1965:12)
+[server]     at Server.listen (node:net:2067:7)
+[server]     at <anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\index.ts:25:12)
+[server] Emitted 'error' event on Server instance at:
+[server]     at Server.<anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\node_modules\websocket-stream\node_modules\ws\lib\WebSocketServer.js:84:46)
+[server]     at Server.emit (node:events:524:28)
+[server]     at emitErrorNT (node:net:1944:8)
+[server]     at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+[server]   code: 'EADDRINUSE',
+[server]   errno: -4091,
+[server]   syscall: 'listen',
+[server]   address: '::',
+[server]   port: 4000
+[server] }
+[server] 
+[server] Node.js v20.19.0
+[client] [2m03:10:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:12:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m03:12:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/DronePanel.tsx, /src/styles/index.css[22m
+[client] [2m03:12:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m03:12:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/ArchitecturePanel.tsx, /src/styles/index.css[22m
+[client] [2m03:12:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:13:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:18:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/ControlPanel.tsx, /src/styles/index.css[22m
+[client] [2m03:18:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/DronePanel.tsx, /src/styles/index.css[22m
+[client] [2m03:19:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:19:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:19:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:19:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/__tests__/simulation.test.ts[22m
+[client] [2m03:19:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/App.tsx, /src/styles/index.css, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:19:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.css, /src/app/App.tsx, /src/game/PhaserGame.tsx, /src/ui/DronePanel.tsx, /src/ui/EventLog.tsx, /src/ui/MetricsPanel.tsx, /src/ui/ArchitecturePanel.tsx, /src/ui/ControlPanel.tsx[22m
+[client] [2m03:19:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[server] 03:19:25 [tsx] change in ./..\..\packages\shared\src\index.ts Rerunning...
+[server] c
+[client] [2m03:19:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/ControlPanel.tsx, /src/styles/index.css[22m
+[client] [2m03:19:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/game/PhaserGame.tsx, /src/styles/index.css[22m
+[client] [2m03:19:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/ArchitecturePanel.tsx, /src/styles/index.css[22m
+[client] [2m03:19:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/ui/DronePanel.tsx, /src/styles/index.css[22m
+[server] [mqtt] tcp port 1883 already in use, continuing with websocket broker only
+[server] node:events:502
+[server]       throw er; // Unhandled 'error' event
+[server]       ^
+[server] 
+[server] Error: listen EADDRINUSE: address already in use :::4000
+[server]     at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+[server]     at listenInCluster (node:net:1965:12)
+[server]     at Server.listen (node:net:2067:7)
+[server]     at <anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\apps\server\src\index.ts:25:12)
+[server] Emitted 'error' event on Server instance at:
+[server]     at Server.<anonymous> (C:\Users\aimen\Documents\ESI\2 CS\s2\alog\Prototype\node_modules\websocket-stream\node_modules\ws\lib\WebSocketServer.js:84:46)
+[server]     at Server.emit (node:events:524:28)
+[server]     at emitErrorNT (node:net:1944:8)
+[server]     at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+[server]   code: 'EADDRINUSE',
+[server]   errno: -4091,
+[server]   syscall: 'listen',
+[server]   address: '::',
+[server]   port: 4000
+[server] }
+[server] 
+[server] Node.js v20.19.0
